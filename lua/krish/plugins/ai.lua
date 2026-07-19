@@ -1,5 +1,5 @@
 return {
-  "github/copilot.vim",
+  -- "github/copilot.vim",
   --   -- "jackMort/ChatGPT.nvim",
   --   -- event = "VeryLazy",
   --   -- dependencies = {
