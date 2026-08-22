@@ -11,6 +11,7 @@ return {
     opts = {
       open_mapping = [[<c-t>]],
       direction = "vertical",
+      auto_scroll = false,
       -- 2. The Size Fix: Dynamically calculate 1/4th of the screen
       size = function(term)
         if term.direction == "horizontal" then
@@ -34,6 +35,7 @@ return {
         cmd = "agy",
         direction = "vertical",
         hidden = true,
+        auto_scroll = false,
         -- 3. The Keymap Isolation Fix: Map local buffer overrides
         on_open = function(term)
           vim.cmd("startinsert!")
@@ -43,6 +45,8 @@ return {
           vim.keymap.set("t", "jk", [[<C-\><C-n>]], bufopts)
           -- Map 'q' in normal mode to close this specific terminal
           vim.keymap.set("n", "q", "<cmd>close<CR>", bufopts)
+
+          vim.keymap.set("t", "<ScrollWheelUp>", [[<C-\><C-n><C-y>]], bufopts)
         end,
       })
 
