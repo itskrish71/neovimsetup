@@ -37,3 +37,11 @@ opt.splitbelow = true -- split horizontal window to the bottom
 
 -- turn off swapfile
 opt.swapfile = false
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.comments = "b:*,b:-,b:+,n:>"
+    vim.opt_local.formatoptions:append("r")
+  end,
+})

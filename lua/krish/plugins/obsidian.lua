@@ -11,17 +11,35 @@ return {
     "nvim-lua/plenary.nvim",
   },
   opts = {
+    legacy_commands = false,
     -- Disable legacy command names if you want clean :Obsidian <subcommand> syntax
     workspaces = {
       {
         name = "main",
-        path = "~/Documents/ObsidianVault", -- Replace with your actual vault path
+        path = "~/Documents/Obsidian/Obsidian", -- Replace with your actual vault path
       },
+    },
+    frontmatter = {
+      enabled = false,
     },
 
     daily_notes = {
-      folder = "notes/daily", -- Adjust to match your vault's daily notes folder
+      folder = "dailies", -- Adjust to match your vault's daily notes folder
       date_format = "%Y-%m-%d",
+      alias_format = "%A, %B %d, %Y",
+      default_tags = { "daily", "journal" },
+      template = "Daily.md",
+    },
+    templates = {
+      folder = "template",
+      date_format = "%Y-%m-%d",
+      time_format = "%H:%M",
+      substitutions = {
+        -- Makes {{date:dddd, MMMM DD, YYYY}} work in Neovim too
+        ["date:dddd, MMMM DD, YYYY"] = function()
+          return os.date("%A, %B %d, %Y")
+        end,
+      },
     },
 
     completion = {
@@ -46,5 +64,6 @@ return {
     { "<leader>oq", "<cmd>Obsidian quick_switch<cr>", desc = "Obsidian: Quick switch note" },
     { "<leader>ob", "<cmd>Obsidian backlinks<cr>", desc = "Obsidian: Backlinks" },
     { "<leader>on", "<cmd>Obsidian new<cr>", desc = "Obsidian: New note" },
+    { "<leader>ot", "<cmd>Obsidian template<cr>", desc = "Obsidian: Insert template" },
   },
 }
